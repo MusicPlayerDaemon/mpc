@@ -2,7 +2,7 @@ project('mpc', 'c',
   version: '0.36',
   meson_version: '>= 0.47',
   default_options: [
-    'c_std=c99',
+    'c_std=c11',
     'warning_level=3',
 
     # Not interested in compiler warnings from subprojects.

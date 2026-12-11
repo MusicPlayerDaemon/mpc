@@ -10,7 +10,7 @@ Installing mpc from source
 
 You need:
 
-- a C99 compliant compiler (e.g. gcc)
+- a C11 compliant compiler (e.g. gcc)
 - libmpdclient 2.20
 - `Meson 0.47 <http://mesonbuild.com/>`__ and `Ninja <https://ninja-build.org/>`__
 
