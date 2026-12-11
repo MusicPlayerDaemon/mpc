@@ -104,7 +104,7 @@ bool
 add_constraints(int argc, char ** argv, struct mpd_connection *conn)
 {
 	if (argc == 1 && argv[0][0] == '(') {
-		return mpd_search_add_expression(conn, argv[0]);
+		return mpd_search_add_expression(conn, charset_to_utf8(argv[0]));
 	}
 
 	struct constraint *constraints;
