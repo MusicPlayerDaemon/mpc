@@ -10,6 +10,7 @@
 #include "status.h"
 #include "path.h"
 #include "Compiler.h"
+#include "config.h"
 
 #include <mpd/client.h>
 

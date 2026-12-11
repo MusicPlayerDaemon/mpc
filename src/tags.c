@@ -3,6 +3,7 @@
 
 #include "tags.h"
 #include "format.h"
+#include "Compiler.h"
 
 #include <mpd/client.h>
 

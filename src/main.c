@@ -20,6 +20,7 @@
 #include "search.h"
 #include "mpc.h"
 #include "options.h"
+#include "config.h"
 
 #include <mpd/client.h>
 

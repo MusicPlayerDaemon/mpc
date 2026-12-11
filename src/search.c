@@ -8,6 +8,8 @@
 #include "util.h"
 #include "charset.h"
 
+#include <mpd/client.h>
+
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
