@@ -22,7 +22,11 @@ conf = configuration_data()
 conf.set_quoted('PACKAGE', meson.project_name())
 conf.set_quoted('VERSION', meson.project_version())
 
-conf.set('HAVE_STRNDUP', cc.has_function('strndup', prefix: '#define _GNU_SOURCE\n#include <string.h>'))
+# for localtime_r() with glibc; not on Windows, where it would enable
+# MinGW's own (big) printf() and strtod() implementation
+gnu_source = host_machine.system() != 'windows'
+
+conf.set('HAVE_STRNDUP', cc.has_function('strndup', prefix: (gnu_source ? '#define _GNU_SOURCE\n' : '') + '#include <string.h>'))
 
 iconv = get_option('iconv')
 if iconv.disabled()
@@ -38,10 +42,11 @@ conf.set('HAVE_ICONV', iconv)
 
 configure_file(output: 'config.h', configuration: conf)
 
-common_cflags = [
-  # for localtime_r() with glibc
-  '-D_GNU_SOURCE',
-]
+common_cflags = []
+
+if gnu_source
+  common_cflags += '-D_GNU_SOURCE'
+endif
 
 test_cflags = [
   '-fvisibility=hidden',
