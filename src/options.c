@@ -214,7 +214,8 @@ parse_options(int * argc_p, char ** argv)
 		const char *arg = argv[i];
 		size_t len = strlen(arg);
 
-		if (arg[0] == '-' && (arg[1] < '0' || arg[1] > '9')) {
+		if (arg[0] == '-' && arg[1] != '\0' &&
+		    (arg[1] < '0' || arg[1] > '9')) {
 			if (arg[1] == '-') {
 				/* arg is a long option */
 				size_t name_len = len - 2;
@@ -256,9 +257,6 @@ parse_options(int * argc_p, char ** argv)
 			} else {
 				/* arg is a short option (or several) */
 				size_t j;
-				if (len == 1)
-					option_error(ERROR_UNKNOWN_OPTION, arg, NULL);
-
 				for (j=1; j<len; j++) {
 					/* make sure we got an argument for the previous option */
 					if (opt && opt->argument)
