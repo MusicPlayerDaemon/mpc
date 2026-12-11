@@ -206,7 +206,7 @@ find_command(const char *name)
 	const struct command *command = NULL;
 
 	for (unsigned i = 0; mpc_table[i].command != NULL; ++i) {
-		if (memcmp(name, mpc_table[i].command, name_length) == 0) {
+		if (strncmp(name, mpc_table[i].command, name_length) == 0) {
 			command = &mpc_table[i];
 			++n_matches;
 
