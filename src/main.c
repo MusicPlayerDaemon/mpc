@@ -162,7 +162,7 @@ print_help(const char *progname, const char *command)
 		}
 	}
 
-	printf("  %s %*s  Display status\n",progname,max," ");
+	printf("  %s %*s  Display status\n",progname,(int)max," ");
 
 	for (unsigned i = 0; mpc_table[i].command != NULL; ++i) {
 		if (!mpc_table[i].help)

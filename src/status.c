@@ -41,7 +41,7 @@ print_status(struct mpd_connection *conn)
 		else
 			printf("[paused] ");
 
-		printf(" #%i/%u %3i:%02i/%i:%02i (%u%%)\n",
+		printf(" #%i/%u %3u:%02u/%u:%02u (%u%%)\n",
 		       mpd_status_get_song_pos(status) + 1,
 		       mpd_status_get_queue_length(status),
 		       mpd_status_get_elapsed_time(status) / 60,

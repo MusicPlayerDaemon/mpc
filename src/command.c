@@ -1188,7 +1188,7 @@ cmd_crossfade(int argc, char **argv, struct mpd_connection *conn)
 		struct mpd_status *status;
 		status = getStatus(conn);
 
-		printf("crossfade: %i\n", mpd_status_get_crossfade(status));
+		printf("crossfade: %u\n", mpd_status_get_crossfade(status));
 
 		mpd_status_free(status);
 	}
@@ -1249,7 +1249,7 @@ cmd_version(gcc_unused int argc, gcc_unused char **argv,
 	const unsigned *version = mpd_connection_get_server_version(conn);
 
 	if (version != NULL)
-		printf("mpd version: %i.%i.%i\n", version[0],
+		printf("mpd version: %u.%u.%u\n", version[0],
 		       version[1], version[2]);
 	else
 		printf("mpd version: unknown\n");
@@ -1280,7 +1280,7 @@ DHMS(unsigned long t)
 	t %= SECSPERMIN;
 	unsigned secs = t;
 
-	snprintf(buf, sizeof(buf), "%d days, %d:%02d:%02d",
+	snprintf(buf, sizeof(buf), "%u days, %u:%02u:%02u",
 	    days, hours, mins, secs);
 	return buf;
 }
@@ -1293,9 +1293,9 @@ cmd_stats(gcc_unused int argc, gcc_unused char **argv,
 	if (stats == NULL)
 		printErrorAndExit(conn);
 
-	printf("Artists: %6d\n", mpd_stats_get_number_of_artists(stats));
-	printf("Albums:  %6d\n", mpd_stats_get_number_of_albums(stats));
-	printf("Songs:   %6d\n", mpd_stats_get_number_of_songs(stats));
+	printf("Artists: %6u\n", mpd_stats_get_number_of_artists(stats));
+	printf("Albums:  %6u\n", mpd_stats_get_number_of_albums(stats));
+	printf("Songs:   %6u\n", mpd_stats_get_number_of_songs(stats));
 	printf("\n");
 	printf("Play Time:    %s\n", DHMS(mpd_stats_get_play_time(stats)));
 	printf("Uptime:       %s\n", DHMS(mpd_stats_get_uptime(stats)));

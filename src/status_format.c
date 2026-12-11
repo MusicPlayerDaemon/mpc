@@ -45,7 +45,7 @@ status_value(const struct mpd_status *status, const char *name)
 		snprintf(buffer, sizeof(buffer), "%i", song_pos);
 	} else if (strcmp(name, "length") == 0) {
 		unsigned length = mpd_status_get_queue_length(status);
-		snprintf(buffer, sizeof(buffer), "%i", length);
+		snprintf(buffer, sizeof(buffer), "%u", length);
 	} else if (strcmp(name, "currenttimems") == 0) {
 		unsigned elapsed_ms = mpd_status_get_elapsed_ms(status);
 		snprintf(buffer, sizeof(buffer), "%u", elapsed_ms);
@@ -147,7 +147,7 @@ status_value(const struct mpd_status *status, const char *name)
 		}
 	} else if (strcmp(name, "updateid") == 0) {
 		unsigned update_id = mpd_status_get_update_id(status);
-		snprintf(buffer, sizeof(buffer), "%i", update_id);
+		snprintf(buffer, sizeof(buffer), "%u", update_id);
 	}
 	else { return NULL; }
 	return buffer;
