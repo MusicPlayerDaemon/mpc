@@ -475,6 +475,7 @@ Other Commands
    %bits%               The number of significant bits per sample size extracted from the current MPD audio format.
    %channels%           The number of channels extracted from the current MPD audio format.
    %updateid%           The current MPD update ID. 0 if there is no update in progress.
+   %lastloadedplaylist% The name of the stored playlist which was loaded last (requires MPD 0.24 and libmpdclient 2.28).
 
    ==================== ======================================================
 

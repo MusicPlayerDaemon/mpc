@@ -4,6 +4,7 @@
 #include "status_format.h"
 #include "audio_format.h"
 #include "format.h"
+#include "charset.h"
 
 #include <mpd/client.h>
 
@@ -148,6 +149,11 @@ status_value(const struct mpd_status *status, const char *name)
 	} else if (strcmp(name, "updateid") == 0) {
 		unsigned update_id = mpd_status_get_update_id(status);
 		snprintf(buffer, sizeof(buffer), "%u", update_id);
+#if LIBMPDCLIENT_CHECK_VERSION(2,28,0)
+	} else if (strcmp(name, "lastloadedplaylist") == 0) {
+		const char *playlist = mpd_status_get_last_loaded_playlist(status);
+		return playlist != NULL ? charset_from_utf8(playlist) : "";
+#endif
 	}
 	else { return NULL; }
 	return buffer;

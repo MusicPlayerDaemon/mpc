@@ -1,5 +1,6 @@
 0.36 (not yet released)
 * add command "tags"
+* "status": add "%lastloadedplaylist%"
 * concatenate multiple tag values
 * reject ambiguous long option abbreviations
 * fix reading arguments from stdin with "-"
