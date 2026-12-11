@@ -79,5 +79,6 @@ cmd_subscribe(gcc_unused int argc, char **argv,
 		}
 
 		my_finishCommand(connection);
+		fflush(stdout);
 	}
 }
