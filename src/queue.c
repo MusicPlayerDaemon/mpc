@@ -79,6 +79,23 @@ cmd_addid(gcc_unused int argc, char **argv, struct mpd_connection *conn)
 }
 
 int
+cmd_addtagid(gcc_unused int argc, char **argv, struct mpd_connection *conn)
+{
+	unsigned id;
+	if (!parse_unsigned(argv[0], &id))
+		DIE("\"%s\" is not a song id\n", argv[0]);
+
+	enum mpd_tag_type tag = mpd_tag_name_iparse(argv[1]);
+	if (tag == MPD_TAG_UNKNOWN)
+		DIE("Unknown tag: %s\n", argv[1]);
+
+	if (!mpd_run_add_tag_id(conn, id, tag, charset_to_utf8(argv[2])))
+		printErrorAndExit(conn);
+
+	return 0;
+}
+
+int
 cmd_crop(gcc_unused int argc, gcc_unused char **argv,
 	 struct mpd_connection *conn)
 {

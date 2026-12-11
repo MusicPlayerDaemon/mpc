@@ -219,6 +219,13 @@ Queue Commands
 :command:`addid <uri>` - Adds a single song to the queue and prints
    its id.
 
+:command:`addtagid <id> <tag> <value>` - Adds a tag to the song with
+   the given id.  This works only for remote songs, and the tag is
+   lost when the song is removed from the queue.  Example::
+
+      id=$(mpc addid "$url")
+      mpc addtagid "$id" title "$title"
+
 :command:`insert <file>` - The insert command works similarly to
    :command:`add` except it adds song(s) after the currently playing
    one, rather than at the end.  When random mode is enabled, the new

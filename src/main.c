@@ -45,6 +45,7 @@ static const struct command {
 	{"add",              0, -1, 1, cmd_add,              "<uri>", "Add a song to the queue"},
 	{"addid",            1,  1, 0, cmd_addid,            "<uri>", "Add a song to the queue and print its id"},
 	{"addplaylist",      2, -1, 3, cmd_addplaylist,      "<file> <uri> ...", "Add a song to the playlist"},
+	{"addtagid",         3,  3, 0, cmd_addtagid,         "<id> <tag> <value>", "Add a tag to a remote song in the queue"},
 	{"albumart",         1,  1, 0, cmd_albumart,         "<uri>", "Download album art for the given song and write to stdout." },
 	{"cdprev",           0,  0, 0, cmd_cdprev,           "", "Compact disk player-like previous command"},
 	{"channels",         0,  0, 0, cmd_channels,         "", "List the channels that other clients have subscribed to." },
