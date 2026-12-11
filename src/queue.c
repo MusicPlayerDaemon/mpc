@@ -68,6 +68,17 @@ cmd_add(int argc, char **argv, struct mpd_connection *conn)
 }
 
 int
+cmd_addid(gcc_unused int argc, char **argv, struct mpd_connection *conn)
+{
+	int id = mpd_run_add_id(conn, charset_to_utf8(argv[0]));
+	if (id < 0)
+		printErrorAndExit(conn);
+
+	printf("%d\n", id);
+	return 0;
+}
+
+int
 cmd_crop(gcc_unused int argc, gcc_unused char **argv,
 	 struct mpd_connection *conn)
 {

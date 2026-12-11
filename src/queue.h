@@ -16,6 +16,9 @@ int
 cmd_add(int argc, char **argv, struct mpd_connection *conn);
 
 int
+cmd_addid(int argc, char **argv, struct mpd_connection *conn);
+
+int
 cmd_crop(int argc, char **argv, struct mpd_connection *conn);
 
 int

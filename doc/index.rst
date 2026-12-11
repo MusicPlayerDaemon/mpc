@@ -216,6 +216,9 @@ Queue Commands
    queue. Can also read input from pipes. Use ":samp:`mpc add /`" to
    add all files to the queue.
 
+:command:`addid <uri>` - Adds a single song to the queue and prints
+   its id.
+
 :command:`insert <file>` - The insert command works similarly to
    :command:`add` except it adds song(s) after the currently playing
    one, rather than at the end.  When random mode is enabled, the new
