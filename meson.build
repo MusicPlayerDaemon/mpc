@@ -5,6 +5,10 @@ project('mpc', 'c',
     'c_std=c99',
     'warning_level=3',
 
+    # Not interested in compiler warnings from subprojects.
+    'libmpdclient:werror=false',
+    'libmpdclient:warning_level=0',
+
     # If we build libmpdclient, it should be linked statically into
     # our executable.
     'libmpdclient:default_library=static',
