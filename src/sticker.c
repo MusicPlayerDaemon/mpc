@@ -3,6 +3,7 @@
 
 #include "sticker.h"
 #include "util.h"
+#include "charset.h"
 
 #include <mpd/client.h>
 
@@ -46,6 +47,8 @@ recv_print_stickers2(struct mpd_connection *connection)
 int
 cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 {
+	const char *uri = charset_to_utf8(argv[0]);
+
 	if(!strcmp(argv[1], "set"))
 	{
 		if(argc < 4)
@@ -54,7 +57,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 			return 0;
 		}
 
-		mpd_send_sticker_set(conn, "song", argv[0], argv[2], argv[3]);
+		mpd_send_sticker_set(conn, "song", uri, argv[2], argv[3]);
 		my_finishCommand(conn);
 		return 0;
 	}
@@ -66,7 +69,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 			return 0;
 		}
 
-		mpd_send_sticker_get(conn, "song", argv[0], argv[2]);
+		mpd_send_sticker_get(conn, "song", uri, argv[2]);
 		recv_print_stickers(conn);
 		my_finishCommand(conn);
 	}
@@ -78,7 +81,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 			return 0;
 		}
 
-		mpd_send_sticker_find(conn, "song", argv[0], argv[2]);
+		mpd_send_sticker_find(conn, "song", uri, argv[2]);
 		recv_print_stickers2(conn);
 		my_finishCommand(conn);
 	} else if (strcmp(argv[1], "delete") == 0) {
@@ -88,7 +91,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 			return 0;
 		}
 
-		mpd_send_sticker_delete(conn, "song", argv[0], argc > 2 ? argv[2] : NULL);
+		mpd_send_sticker_delete(conn, "song", uri, argc > 2 ? argv[2] : NULL);
 		my_finishCommand(conn);
 	}
 	else if(!strcmp(argv[1], "list"))
@@ -99,7 +102,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 			return 0;
 		}
 
-		mpd_send_sticker_list(conn, "song", argv[0]);
+		mpd_send_sticker_list(conn, "song", uri);
 		recv_print_stickers(conn);
 		my_finishCommand(conn);
 	}
