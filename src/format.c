@@ -38,7 +38,8 @@ skip_format(const char *p)
 	while (*p != '\0') {
 		if (*p == '[')
 			stack++;
-		else if (*p == '#' && p[1] != '\0')
+		else if ((*p == '#' && p[1] != '\0') ||
+			 (*p == '\\' && (p[1] == '[' || p[1] == ']')))
 			/* skip escaped stuff */
 			++p;
 		else if (stack > 0) {
