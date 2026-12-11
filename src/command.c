@@ -194,8 +194,7 @@ find_songname_id(struct mpd_connection *conn, int argc, char **argv)
 		mpd_search_add_any_tag_constraint(conn, MPD_OPERATOR_DEFAULT,
 						  pattern);
 	} else {
-		int n = add_constraints(argc, argv, conn);
-		if (n < 0)
+		if (!add_constraints(argc, argv, conn))
 			return -2;
 	}
 
