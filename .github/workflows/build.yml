@@ -152,7 +152,6 @@ jobs:
             cc:p
             ccache:p
             check:p
-            jack2:p
             meson:p
             ninja:p
 
