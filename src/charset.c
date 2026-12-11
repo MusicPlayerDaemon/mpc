@@ -160,15 +160,12 @@ charset_init(bool enable_input, bool enable_output)
 
 	ignore_invalid = isatty(STDOUT_FILENO) && isatty(STDIN_FILENO);
 
-	const char *original_locale = setlocale(LC_CTYPE,"");
-	if (original_locale == NULL)
+	if (setlocale(LC_CTYPE,"") == NULL)
 		return;
 
 	const char *charset = nl_langinfo(CODESET);
 	if (charset != NULL)
 		locale_charset = strdup(charset);
-
-	setlocale(LC_CTYPE,original_locale);
 
 	if (locale_charset != NULL) {
 		charset_enable_input = enable_input;
