@@ -278,7 +278,7 @@ cmd_seek_through(gcc_unused int argc, gcc_unused char **argv,
 
 				if (*test != '\0' ||
 					(rel == 1 && hr < 0))
-					DIE("\"%s\" is not a positive number\n", sec_ptr);
+					DIE("\"%s\" is not a positive number\n", hr_ptr);
 			}
 		} else {
 			min_ptr = arg;
@@ -472,7 +472,7 @@ cmd_seek(gcc_unused int argc, gcc_unused char **argv,
 
 					if (*test != '\0' ||
 					    (rel == 0 && hr < 0))
-						DIE("\"%s\" is not a positive number\n", sec_ptr);
+						DIE("\"%s\" is not a positive number\n", hr_ptr);
 				}
 			} else {
 				min_ptr = arg;
