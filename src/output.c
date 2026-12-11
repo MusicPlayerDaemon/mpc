@@ -216,7 +216,7 @@ int
 cmd_toggle_output(int argc, char **argv, struct mpd_connection *conn)
 {
 	return enable_disable(argc, argv, conn, mpd_send_toggle_output,
-			      mpd_send_toggle_output);
+			      NULL);
 }
 
 #ifndef HAVE_STRNDUP
