@@ -76,7 +76,7 @@ cmd_crop(gcc_unused int argc, gcc_unused char **argv,
 
 	if (length < 0) {
 		mpd_status_free(status);
-		DIE("A playlist longer than 1 song in length is required to crop.\n");
+		DIE("Cannot crop an empty queue\n");
 	} else if (mpd_status_get_state(status) == MPD_STATE_PLAY ||
 		   mpd_status_get_state(status) == MPD_STATE_PAUSE) {
 		if (!mpd_command_list_begin(conn, false))
