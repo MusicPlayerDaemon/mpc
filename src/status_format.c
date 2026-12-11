@@ -66,6 +66,9 @@ status_value(const struct mpd_status *status, const char *name)
 			return NULL;
 		}
 	} else if (strcmp(name, "volume") == 0) {
+		if (mpd_status_get_volume(status) < 0)
+			return "n/a";
+
 		sprintf(buffer, "%3i%c", mpd_status_get_volume(status), '%');
 	} else if (strcmp(name, "repeat") == 0) {
 		if (mpd_status_get_repeat(status)) {
