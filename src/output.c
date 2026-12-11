@@ -19,7 +19,6 @@
  *
  * @return the 0-based index or -1 on error
  */
-gcc_pure
 static int
 output_name_to_index(struct mpd_connection *conn, const char *name)
 {
@@ -48,7 +47,6 @@ output_name_to_index(struct mpd_connection *conn, const char *name)
  *
  * @return the 0-based index or -1 on error
  */
-gcc_pure
 static int
 output_spec_to_index(struct mpd_connection *conn, const char *spec)
 {

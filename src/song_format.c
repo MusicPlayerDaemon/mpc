@@ -86,7 +86,6 @@ format_mtime(char *buffer, size_t buffer_size,
  * an empty string if the attribute name is valid, but not present in
  * the song
  */
-gcc_pure
 static const char *
 song_value(const struct mpd_song *song, const char *name)
 {

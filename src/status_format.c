@@ -31,7 +31,6 @@ elapsed_percent(const struct mpd_status *status)
  * @param name the attribute name
  * @return the attribute value; NULL if the attribute name is invalid
  */
-gcc_pure
 static const char *
 status_value(const struct mpd_status *status, const char *name)
 {

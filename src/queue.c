@@ -194,7 +194,6 @@ cmd_playlist(int argc, char **argv, struct mpd_connection *conn)
 	return 0;
 }
 
-gcc_pure
 static unsigned
 query_queue_length(struct mpd_connection *conn)
 {
