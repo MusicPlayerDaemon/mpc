@@ -85,23 +85,11 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 		recv_print_stickers2(conn);
 		my_finishCommand(conn);
 	} else if (strcmp(argv[1], "delete") == 0) {
-		if(argc < 2)
-		{
-			fputs("syntax: sticker <uri> delete [key]\n", stderr);
-			return 0;
-		}
-
 		mpd_send_sticker_delete(conn, "song", uri, argc > 2 ? argv[2] : NULL);
 		my_finishCommand(conn);
 	}
 	else if(!strcmp(argv[1], "list"))
 	{
-		if(argc < 2)
-		{
-			fputs("syntax: sticker <uri> list\n", stderr);
-			return 0;
-		}
-
 		mpd_send_sticker_list(conn, "song", uri);
 		recv_print_stickers(conn);
 		my_finishCommand(conn);
