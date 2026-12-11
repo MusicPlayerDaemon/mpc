@@ -101,10 +101,16 @@ jobs:
           pip install meson ninja
 
       - name: Configure
-        run: meson setup -Ddocumentation=disabled --wrap-mode forcefallback ${{ matrix.meson_options }} output
+        run: meson setup -Ddocumentation=disabled --wrap-mode forcefallback -Dbuildtype=minsize -Db_lto=true "-Dc_link_args=-static -s" ${{ matrix.meson_options }} output
 
       - name: Build
         run: meson compile -C output --verbose
+
+      - name: Upload mpc.exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: mpc.exe
+          path: output/mpc.exe
 
   build-windows-msvc:
     runs-on: windows-latest
