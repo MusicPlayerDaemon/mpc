@@ -788,36 +788,50 @@ cmd_addplaylist(int argc, char **argv, struct mpd_connection *conn)
 	return 0;
 }
 
+static int
+compare_unsigned_desc(const void *a, const void *b)
+{
+	const unsigned *x = a, *y = b;
+	return (*x < *y) - (*x > *y);
+}
+
 int
 cmd_delplaylist(int argc, char **argv, struct mpd_connection *conn)
 {
 	const char* playlist = argv[0];
 
+	const unsigned n = argc - 1;
+	unsigned *positions = malloc(n * sizeof(*positions));
+
+	for (unsigned i = 0; i < n; ++i) {
+		if (!parse_unsigned(argv[i + 1], &positions[i]))
+			DIE("Failed to parse unsigned number: %s\n", argv[i + 1]);
+
+		if (positions[i] == 0)
+			DIE("Invalid song position: %s\n", argv[i + 1]);
+	}
+
+	/* delete from the end, because each deletion shifts the
+	   positions after it */
+	qsort(positions, n, sizeof(*positions), compare_unsigned_desc);
+
 	if (!mpd_command_list_begin(conn, false))
 		printErrorAndExit(conn);
 
-	unsigned position;
-
-	for (int i = 1; i < argc; ++i) {
-
-		if (!parse_unsigned(argv[i], &position)) {
-			DIE("Failed to parse unsigned number: %s\n", argv[i]);
-		}
-
-		if (position == 0)
-			DIE("Invalid song position: %s\n", argv[i]);
+	for (unsigned i = 0; i < n; ++i) {
+		if (i > 0 && positions[i] == positions[i - 1])
+			continue;
 
 		if (options.verbosity >= V_VERBOSE)
-			printf("del: %d\n", position);
+			printf("del: %u\n", positions[i]);
 
 		/* mpc's song positions are 1-based, but MPD uses
 		   0-based positions */
-		--position;
-
-		if (!mpd_send_playlist_delete(conn, playlist, position)) {
+		if (!mpd_send_playlist_delete(conn, playlist, positions[i] - 1))
 			printErrorAndExit(conn);
-		}
 	}
+
+	free(positions);
 
 	mpd_command_list_end(conn);
 	my_finishCommand(conn);
