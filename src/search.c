@@ -109,8 +109,10 @@ add_constraints(int argc, char ** argv, struct mpd_connection *conn)
 
 	struct constraint *constraints;
 
-	if (argc % 2 != 0)
-		DIE("arguments must be pairs of search types and queries\n");
+	if (argc % 2 != 0) {
+		fprintf(stderr, "arguments must be pairs of search types and queries\n");
+		return false;
+	}
 
 	int numconstraints = get_constraints(argc, argv, &constraints);
 	if (numconstraints < 0)
