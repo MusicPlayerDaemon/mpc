@@ -1,6 +1,23 @@
 0.36 (not yet released)
 * add command "tags"
 * concatenate multiple tag values
+* reject ambiguous long option abbreviations
+* fix reading arguments from stdin with "-"
+* fix "delplaylist" with multiple positions
+* fix search commands with an odd number of arguments
+* "status": "%volume%" prints "n/a" if there is no mixer
+* "status": fix "%audioformat%" for songs without audio format
+* "update --wait": fix waiting after update id wraparound
+* "subscribe": flush output after each message
+* "sticker": exit with failure status on errors
+* "moveoutput": fail on unknown output number
+* "toggleoutput": don't accept "only"
+* "listneighbors": reject arguments
+* convert playlist names, sticker URIs and search expressions to UTF-8
+* format: fix escaped brackets in skipped sections
+* fix out-of-bounds memory accesses
+* require libmpdclient 2.20 or newer
+* require a C11 compiler
 
 0.35 (2023/12/21)
 * fix null pointer dereference on bad status format
