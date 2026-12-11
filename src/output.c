@@ -2,19 +2,14 @@
 // Copyright The Music Player Daemon Project
 
 #include "output.h"
-#include "charset.h"
 #include "options.h"
 #include "util.h"
 #include "args.h"
-#include "search.h"
-#include "status.h"
-#include "path.h"
 #include "Compiler.h"
 #include "config.h"
 
 #include <mpd/client.h>
 
-#include <assert.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>

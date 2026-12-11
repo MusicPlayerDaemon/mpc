@@ -4,8 +4,6 @@
 #ifndef MPC_H
 #define MPC_H
 
-#include "config.h"
-
 #define STDIN_SYMBOL	"-"
 
 struct mpd_connection;

@@ -13,7 +13,6 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 enum {
 	SEARCH_TAG_ANY = MPD_TAG_COUNT + 1,

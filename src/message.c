@@ -7,7 +7,6 @@
 #include "Compiler.h"
 
 #include <mpd/client.h>
-#include <mpd/message.h>
 
 #include <stdio.h>
 

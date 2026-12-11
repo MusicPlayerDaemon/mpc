@@ -4,14 +4,12 @@
 #include "util.h"
 #include "song_format.h"
 #include "charset.h"
-#include "list.h"
 #include "options.h"
 
 #include <mpd/client.h>
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <ctype.h>
 #include <assert.h>
 
 void

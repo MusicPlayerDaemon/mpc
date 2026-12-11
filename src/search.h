@@ -4,7 +4,7 @@
 #ifndef MPC_SEARCH_H
 #define MPC_SEARCH_H
 
-#include <mpd/client.h>
+#include <stdbool.h>
 
 struct mpd_connection;
 

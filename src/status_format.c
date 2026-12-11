@@ -4,14 +4,11 @@
 #include "status_format.h"
 #include "audio_format.h"
 #include "format.h"
-#include "charset.h"
-#include "util.h"
 
 #include <mpd/client.h>
 
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
 
 unsigned
 elapsed_percent(const struct mpd_status *status)

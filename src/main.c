@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#include "list.h"
 #include "binary.h"
 #include "charset.h"
 #include "password.h"
@@ -24,15 +23,9 @@
 
 #include <mpd/client.h>
 
-#include <assert.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-
-#ifdef __unix__
-#include <sys/param.h>
-#include <unistd.h>
-#endif
 
 static const struct command {
 	const char *command;

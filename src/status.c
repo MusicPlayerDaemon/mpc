@@ -5,13 +5,10 @@
 #include "status_format.h"
 #include "util.h"
 #include "charset.h"
-#include "mpc.h"
 
 #include <mpd/client.h>
 
-#include <assert.h>
 #include <stdio.h>
-#include <string.h>
 
 void
 print_status(struct mpd_connection *conn)
