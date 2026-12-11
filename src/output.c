@@ -271,16 +271,22 @@ cmd_moveoutput(gcc_unused int argc, char **argv, struct mpd_connection *conn)
 			printErrorAndExit(conn);
 		}
 
+		name = NULL;
+
 		struct mpd_output *output;
 		while ((output = mpd_recv_output(conn)) != NULL) {
 			if (mpd_output_get_id(output) == (unsigned)index) {
 				name = mpd_output_get_name(output);
-				my_finishCommand(conn);
 				break;
 			}
 
 			mpd_output_free(output);
 		}
+
+		my_finishCommand(conn);
+
+		if (name == NULL)
+			DIE("No such output: %s\n", argv[0]);
 	}
 
 	/* Switch to the partition in the argument (if any) */
