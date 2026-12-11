@@ -1,4 +1,4 @@
-0.36 (not yet released)
+0.36 (2026/12/11)
 * add command "tags"
 * add commands "addid", "addtagid"
 * "status": add "%lastloadedplaylist%"
