@@ -165,14 +165,16 @@ Player Commands
    tags. (A negative value disables overlapping with MixRamp
    tags and restores the previous value of crossfade).
 
-:command:`next` - Starts playing next song on queue.
+:command:`next` - Skips to the next song in the queue.  Fails if
+   playback is stopped.
 
 :command:`pause` - Pauses playing.
 
 :command:`play <position>` - Starts playing the song-number
    specified. If none is specified, plays number 1.
 
-:command:`prev` - Starts playing previous song.
+:command:`prev` - Skips to the previous song in the queue.  Fails if
+   playback is stopped.
 
 :command:`random <on|off>` - Toggle random mode if state (:samp:`on`
    or :samp:`off`) is not specified.
