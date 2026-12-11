@@ -1311,8 +1311,10 @@ cmd_status(int argc, char **argv, struct mpd_connection *conn)
 		} else if (argc == 1) {
 			struct mpd_status *status = getStatus(conn);
 			char* current_status = format_status(status, argv[0]);
+			mpd_status_free(status);
 			if (current_status) {
-				printf("%s\n", format_status(status, argv[0]));
+				printf("%s\n", current_status);
+				free(current_status);
 			}
 		}
 	}
