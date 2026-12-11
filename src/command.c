@@ -557,7 +557,7 @@ cmd_move(gcc_unused int argc, char **argv, struct mpd_connection *conn)
 int
 cmd_moveplaylist(gcc_unused int argc, char **argv, struct mpd_connection *conn)
 {
-	const char* playlist = argv[0];
+	const char* playlist = charset_to_utf8(argv[0]);
 
 	int from;
 	if (!parse_int(argv[1], &from) || from <= 0)
@@ -758,7 +758,8 @@ cmd_lsdirs(int argc, char **argv, struct mpd_connection *conn)
 int
 cmd_addplaylist(int argc, char **argv, struct mpd_connection *conn)
 {
-	const char* playlist = argv[0];
+	/* duplicate because charset_to_utf8() reuses its buffer */
+	char *playlist = strdup(charset_to_utf8(argv[0]));
 
 	if (contains_absolute_path_from(argc, argv, 1) && !path_prepare(conn))
 		printErrorAndExit(conn);
@@ -781,6 +782,8 @@ cmd_addplaylist(int argc, char **argv, struct mpd_connection *conn)
 		}
 	}
 
+	free(playlist);
+
 	mpd_command_list_end(conn);
 	my_finishCommand(conn);
 
@@ -797,7 +800,7 @@ compare_unsigned_desc(const void *a, const void *b)
 int
 cmd_delplaylist(int argc, char **argv, struct mpd_connection *conn)
 {
-	const char* playlist = argv[0];
+	const char* playlist = charset_to_utf8(argv[0]);
 
 	const unsigned n = argc - 1;
 	unsigned *positions = malloc(n * sizeof(*positions));
@@ -842,11 +845,14 @@ int
 cmd_renplaylist(int argc, char **argv, struct mpd_connection *conn)
 {
 	(void)argc; // silence warning about unused argument
-	const char* playlist = argv[0];
-	const char* newplaylist = argv[1];
+	/* duplicate because charset_to_utf8() reuses its buffer */
+	char *playlist = strdup(charset_to_utf8(argv[0]));
+	const char* newplaylist = charset_to_utf8(argv[1]);
 
 	if (!mpd_run_rename(conn, playlist, newplaylist))
 		printErrorAndExit(conn);
+
+	free(playlist);
 
 	return 0;
 }
@@ -855,7 +861,7 @@ int
 cmd_clearplaylist(int argc, char **argv, struct mpd_connection *conn)
 {
 	(void)argc; // silence warning about unused argument
-	const char* playlist = argv[0];
+	const char* playlist = charset_to_utf8(argv[0]);
 
 	if (!mpd_run_playlist_clear(conn, playlist))
 		printErrorAndExit(conn);
