@@ -49,7 +49,7 @@ cmd_loadtab(gcc_unused int argc, char **argv, struct mpd_connection *conn)
 	struct mpd_playlist *pl;
 	while ((pl = mpd_recv_playlist(conn)) != NULL) {
 		const char *path = mpd_playlist_get_path(pl);
-		if (memcmp(path, prefix, prefix_length) == 0)
+		if (strncmp(path, prefix, prefix_length) == 0)
 			printf("%s\n", charset_from_utf8(path));
 
 		mpd_playlist_free(pl);
@@ -72,7 +72,7 @@ cmd_lstab(gcc_unused int argc, char **argv, struct mpd_connection *conn)
 	struct mpd_directory *dir;
 	while ((dir = mpd_recv_directory(conn)) != NULL) {
 		const char *path = mpd_directory_get_path(dir);
-		if (memcmp(path, prefix, prefix_length) == 0)
+		if (strncmp(path, prefix, prefix_length) == 0)
 			printf("%s\n", charset_from_utf8(path));
 
 		mpd_directory_free(dir);
@@ -98,11 +98,11 @@ cmd_tab(gcc_unused int argc, char ** argv, struct mpd_connection *conn)
 		const char entitytype = mpd_entity_get_type(entity);
 		if (entitytype == MPD_ENTITY_TYPE_DIRECTORY) {
 			const char *path = mpd_directory_get_path(mpd_entity_get_directory(entity));
-			if (memcmp(path, prefix, prefix_length) == 0)
+			if (strncmp(path, prefix, prefix_length) == 0)
 				printf("%s/\n", charset_from_utf8(path));
 		} else if (entitytype == MPD_ENTITY_TYPE_SONG) {
 			const char *path = mpd_song_get_uri(mpd_entity_get_song(entity));
-			if (memcmp(path, prefix, prefix_length) == 0)
+			if (strncmp(path, prefix, prefix_length) == 0)
 				printf("%s\n", charset_from_utf8(path));
 		}
 
