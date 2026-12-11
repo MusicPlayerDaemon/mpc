@@ -27,9 +27,9 @@ static void
 charset_close(void);
 
 /* code from iconv_prog.c (omitting invalid symbols): */
-static inline char * mpc_strchrnul(const char *s, int c)
+static inline const char * mpc_strchrnul(const char *s, int c)
 {
-	char *ret = strchr(s, c);
+	const char *ret = strchr(s, c);
 	if (!ret)
 		ret = strchr(s, '\0');
 	return ret;

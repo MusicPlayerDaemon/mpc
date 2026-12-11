@@ -234,7 +234,7 @@ parse_options(int * argc_p, char ** argv)
 					option_error(ERROR_MISSING_ARGUMENT, opt->longopt, opt->argument);
 
 				/* retrieve a option argument */
-				char *value;
+				const char *value;
 				if ((value = strchr(arg + 2, '=')) != NULL) {
 					name_len = value - arg - 2;
 					value++;
@@ -299,19 +299,20 @@ parse_options(int * argc_p, char ** argv)
 		option_error(ERROR_MISSING_ARGUMENT, opt->longopt, opt->argument);
 
 	/* Parse the password from the host */
+	const char *at;
 	if (options.host != NULL &&
-	    (tmp = strchr(options.host, '@')) != NULL &&
+	    (at = strchr(options.host, '@')) != NULL &&
 	    /* if the host begins with a '@' then it's not an empty
 	       password but an abstract socket */
-	    tmp > options.host) {
-		size_t password_length = tmp - options.host;
+	    at > options.host) {
+		size_t password_length = at - options.host;
 		char *password = malloc(password_length + 1);
 
 		memcpy(password, options.host, password_length);
 		password[password_length] = 0;
 
 		options.password = password;
-		options.host = tmp + 1;
+		options.host = at + 1;
 	}
 
 	/* Convert port to an integer */
