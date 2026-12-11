@@ -88,6 +88,8 @@ status_value(const struct mpd_status *status, const char *name)
 		} else if (mpd_status_get_single_state(status) == MPD_SINGLE_OFF) {
 			return "off";
 		}
+
+		return NULL;
 	} else if (strcmp(name, "consume") == 0) {
 #if LIBMPDCLIENT_CHECK_VERSION(2,21,0)
 		if (mpd_status_get_consume_state(status) == MPD_CONSUME_ON) {
@@ -97,6 +99,8 @@ status_value(const struct mpd_status *status, const char *name)
 		} else if (mpd_status_get_consume_state(status) == MPD_CONSUME_OFF) {
 			return "off";
 		}
+
+		return NULL;
 #else
 		if (mpd_status_get_consume(status)) {
 		    return "on";
