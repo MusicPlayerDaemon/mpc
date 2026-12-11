@@ -121,7 +121,8 @@ cmd_queued(gcc_unused int argc, gcc_unused char **argv,
 		printf("\n");
 
 		mpd_song_free(next);
-	}
+	} else if (mpd_connection_get_error(conn) != MPD_ERROR_SUCCESS)
+		printErrorAndExit(conn);
 
 	return 0;
 }
