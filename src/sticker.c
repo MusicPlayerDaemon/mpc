@@ -54,7 +54,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 		if(argc < 4)
 		{
 			fputs("syntax: sticker <uri> set <key> <value>\n", stderr);
-			return 0;
+			return -1;
 		}
 
 		mpd_send_sticker_set(conn, "song", uri, argv[2], argv[3]);
@@ -66,7 +66,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 		if(argc < 3)
 		{
 			fputs("syntax: sticker <uri> get <key>\n", stderr);
-			return 0;
+			return -1;
 		}
 
 		mpd_send_sticker_get(conn, "song", uri, argv[2]);
@@ -78,7 +78,7 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 		if(argc < 3)
 		{
 			fputs("syntax: sticker <dir> find <key>\n", stderr);
-			return 0;
+			return -1;
 		}
 
 		mpd_send_sticker_find(conn, "song", uri, argv[2]);
@@ -94,8 +94,10 @@ cmd_sticker(int argc, char **argv, struct mpd_connection *conn)
 		recv_print_stickers(conn);
 		my_finishCommand(conn);
 	}
-	else
+	else {
 		fputs("error: unknown command.\n", stderr);
+		return -1;
+	}
 
 	return 0;
 }
