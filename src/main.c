@@ -66,7 +66,7 @@ static const struct command {
 	{"insert",           0, -1, 1, cmd_insert,           "<uri>", "Insert a song to the queue after the current track"},
 	{"list",             1, -1, 0, cmd_list,             "<type> [<type> <query>]", "Show all tags of <type>"},
 	{"listall",          0, -1, 2, cmd_listall,          "[<file>]", "List all songs in the music dir"},
-	{"listneighbors",    0,  2, 0, cmd_listneighbors,    "", "List neighbors." },
+	{"listneighbors",    0,  0, 0, cmd_listneighbors,    "", "List neighbors." },
 	{"load",             0, -1, 1, cmd_load,             "<file>", "Load <file> into the queue"},
 	{"loadtab",          1,  1, 0, cmd_loadtab,          "<directory>", NULL}, /* loadtab, lstab, and tab used for completion-scripting only */
 	{"ls",               0, -1, 2, cmd_ls,               "[<directory>]", "List the contents of <directory>"},
