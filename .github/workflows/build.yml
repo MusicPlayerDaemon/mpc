@@ -66,8 +66,6 @@ jobs:
         with:
           key: macos
 
-      - uses: actions/setup-python@v7
-
       - name: Install dependencies
         run: |
           brew install \
