@@ -454,29 +454,29 @@ Other Commands
    the delimiters are processed exactly as how they are for metadata. See the '-f'
    option in `Options`_
 
-   ================== ======================================================
-   Name               Description
-   ================== ======================================================
-   %totaltime%        The total duration of the song.
-   %currenttime%      The time that the client is currently at.
-   %currenttimems%    The time that the client is currently at, in milliseconds.
-   %percenttime%      The percentage of time elapsed for the current song.
-   %songpos%          The position of the current song within the playlist.
-   %length%           The number of songs within the playlist
-   %state%            Either 'playing', 'paused' or 'stopped'
-   %volume%           The current volume spaced out to 4 characters including a percent sign
-   %random%           Current status of random mode. 'on' or 'off'
-   %repeat%           Current status of repeat mode. 'on' or 'off'
-   %single%           Current status of single mode. 'on', 'once', or 'off'
-   %consume%          Current status of consume mode. 'on', 'once', or 'off'
-   %kbitrate%         The bit rate in kbps for the current song.
-   %audioformat%      The audio format which MPD is currently playing as 'samplerate:bits:channels'.
-   %samplerate%       The sample rate in Hz extracted from the current MPD audio format.
-   %bits%             The number of significant bits per sample size extracted from the current MPD audio format.
-   %channels%         The number of channels extracted from the current MPD audio format.
-   %updateid%         The current MPD update ID. 0 if there is no update in progress.
+   ==================== ======================================================
+   Name                 Description
+   ==================== ======================================================
+   %totaltime%          The total duration of the song.
+   %currenttime%        The time that the client is currently at.
+   %currenttimems%      The time that the client is currently at, in milliseconds.
+   %percenttime%        The percentage of time elapsed for the current song.
+   %songpos%            The position of the current song within the playlist.
+   %length%             The number of songs within the playlist
+   %state%              Either 'playing', 'paused' or 'stopped'
+   %volume%             The current volume spaced out to 4 characters including a percent sign
+   %random%             Current status of random mode. 'on' or 'off'
+   %repeat%             Current status of repeat mode. 'on' or 'off'
+   %single%             Current status of single mode. 'on', 'once', or 'off'
+   %consume%            Current status of consume mode. 'on', 'once', or 'off'
+   %kbitrate%           The bit rate in kbps for the current song.
+   %audioformat%        The audio format which MPD is currently playing as 'samplerate:bits:channels'.
+   %samplerate%         The sample rate in Hz extracted from the current MPD audio format.
+   %bits%               The number of significant bits per sample size extracted from the current MPD audio format.
+   %channels%           The number of channels extracted from the current MPD audio format.
+   %updateid%           The current MPD update ID. 0 if there is no update in progress.
 
-   ================== ======================================================
+   ==================== ======================================================
 
 :command:`version` - Reports the version of the protocol spoken, not the real
    version of the daemon.
