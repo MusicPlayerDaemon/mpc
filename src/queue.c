@@ -180,7 +180,7 @@ cmd_playlist(int argc, char **argv, struct mpd_connection *conn)
 		printErrorAndExit(conn);
 
 	bool ret = argc > 0
-		? mpd_send_list_playlist_meta(conn, argv[0])
+		? mpd_send_list_playlist_meta(conn, charset_to_utf8(argv[0]))
 		: mpd_send_list_queue_meta(conn);
 
 	if (ret == false)
