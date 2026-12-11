@@ -415,6 +415,9 @@ cmd_seek(gcc_unused int argc, gcc_unused char **argv,
 	if (rel != 0)
 		++arg;
 
+	if (*arg == '\0')
+		DIE("\"%s\" is not a valid time\n", argv[0]);
+
 	/* If seeking by percent */
 	if (arg[strlen(arg) - 1] == '%') {
 		/* Remove the % */
