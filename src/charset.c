@@ -42,7 +42,7 @@ static char * skip_invalid(const char *to)
 
 	if (*errhand == '/') {
 		--nslash;
-		errhand = mpc_strchrnul(errhand, '/');
+		errhand = mpc_strchrnul(errhand + 1, '/');
 
 		if (*errhand == '/') {
 			--nslash;
