@@ -804,6 +804,9 @@ cmd_delplaylist(int argc, char **argv, struct mpd_connection *conn)
 			DIE("Failed to parse unsigned number: %s\n", argv[i]);
 		}
 
+		if (position == 0)
+			DIE("Invalid song position: %s\n", argv[i]);
+
 		if (options.verbosity >= V_VERBOSE)
 			printf("del: %d\n", position);
 
