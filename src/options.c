@@ -82,12 +82,23 @@ gcc_pure
 static const struct OptionDef *
 lookup_long_option(const char *l, size_t len)
 {
+	const struct OptionDef *found = NULL;
+	unsigned n_matches = 0;
+
 	for (unsigned i = 0; i < option_table_size; ++i) {
-		if (strncmp(l, option_table[i].longopt, len) == 0)
-			return &option_table[i];
+		if (strncmp(l, option_table[i].longopt, len) == 0) {
+			if (option_table[i].longopt[len] == 0)
+				/* exact match */
+				return &option_table[i];
+
+			found = &option_table[i];
+			++n_matches;
+		}
 	}
 
-	return NULL;
+	return n_matches == 1
+		? found
+		: /* ambiguous or nonexistent */ NULL;
 }
 
 gcc_const
